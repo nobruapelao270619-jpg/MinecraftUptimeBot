@@ -12,6 +12,7 @@ const MICROSOFT_PASSWORD = process.env.MICROSOFT_PASSWORD;
 let client = null;
 let reconnectTimeout = null;
 let isConnecting = false;
+let isConnected = false;
 
 function log(message) {
   const timestamp = new Date().toISOString();
@@ -26,7 +27,8 @@ function connectToServer() {
 
   if (!MICROSOFT_EMAIL || !MICROSOFT_PASSWORD) {
     log('ERRO: Credenciais da Microsoft não configuradas!');
-    log('Configure MICROSOFT_EMAIL e MICROSOFT_PASSWORD nos Secrets do Replit');
+    log('Crie um arquivo .env com MICROSOFT_EMAIL e MICROSOFT_PASSWORD');
+    log('Veja .env.example para referência');
     setTimeout(connectToServer, 30000);
     return;
   }
@@ -51,6 +53,7 @@ function connectToServer() {
 
     client.on('spawn', () => {
       isConnecting = false;
+      isConnected = true;
       log('✓ Bot conectado com sucesso ao servidor!');
       log(`Bot "${config.botName}" está online no servidor ${config.serverName}`);
       log('Mantendo conexão ativa...');
@@ -58,12 +61,14 @@ function connectToServer() {
 
     client.on('disconnect', (packet) => {
       isConnecting = false;
+      isConnected = false;
       log(`✗ Desconectado do servidor: ${packet.message || 'Sem mensagem'}`);
       scheduleReconnect();
     });
 
     client.on('error', (error) => {
       isConnecting = false;
+      isConnected = false;
       log(`✗ Erro na conexão: ${error.message}`);
       if (client) {
         try {
@@ -75,6 +80,7 @@ function connectToServer() {
 
     client.on('kick', (reason) => {
       isConnecting = false;
+      isConnected = false;
       log(`✗ Kickado do servidor: ${JSON.stringify(reason)}`);
       scheduleReconnect();
     });
@@ -87,6 +93,7 @@ function connectToServer() {
 
   } catch (error) {
     isConnecting = false;
+    isConnected = false;
     log(`✗ Erro ao criar cliente: ${error.message}`);
     scheduleReconnect();
   }
@@ -109,7 +116,7 @@ function scheduleReconnect() {
 const app = express();
 
 app.get('/', (req, res) => {
-  const status = client && client.status === 'connected' ? 'ONLINE' : 'OFFLINE';
+  const status = isConnected ? 'ONLINE' : 'OFFLINE';
   res.send(`
     <html>
       <head>
@@ -140,7 +147,7 @@ app.get('/', (req, res) => {
 app.get('/ping', (req, res) => {
   res.json({ 
     status: 'ok', 
-    connected: client && client.status === 'connected',
+    connected: isConnected,
     timestamp: new Date().toISOString()
   });
 });

@@ -1,36 +1,55 @@
 # 🎮 Minecraft Bedrock Bot - Keep Server Online 24/7
 
-Este é um bot de Minecraft Bedrock Edition que conecta ao seu servidor e fica online 24/7 para mantê-lo ativo.
+Bot para Minecraft Bedrock Edition que conecta ao servidor e mantém-se online 24/7.
 
-## 📋 Funcionalidades
+---
 
-- ✅ Conecta ao servidor Minecraft Bedrock usando autenticação Microsoft
-- ✅ Mantém conexão ativa 24/7
-- ✅ Reconexão automática em caso de queda
-- ✅ Interface web para monitorar status
-- ✅ Sistema de keep-alive integrado
-- ✅ Logs detalhados de atividade
+## ⚠️ IMPORTANTE: NÃO FUNCIONA NO REPLIT
 
-## ⚙️ Configuração
+**Este bot NÃO pode rodar no Replit** porque Minecraft Bedrock usa conexões UDP (porta 19132) e o Replit bloqueia UDP de saída.
 
-### 1. Configure as Credenciais Microsoft
+**Erro esperado no Replit:** `Ping timed out`
 
-1. Clique no ícone de **cadeado (🔒)** na barra lateral esquerda do Replit (Secrets)
-2. Adicione as seguintes variáveis:
-   - `MICROSOFT_EMAIL`: Seu email da conta Microsoft
-   - `MICROSOFT_PASSWORD`: Sua senha da conta Microsoft
+### ✅ Onde Este Bot Funciona
 
-**Importante:** Suas credenciais são armazenadas de forma segura e nunca são expostas no código.
+- ✅ Seu computador local (Windows, Mac, Linux)
+- ✅ VPS/Servidor dedicado (Oracle Cloud, AWS, DigitalOcean, etc.)
+- ✅ Servidor Linux (Ubuntu, Debian, CentOS)
+- ❌ ~~Replit~~ (UDP bloqueado)
+- ❌ ~~Algumas plataformas cloud gratuitas~~ (verificar suporte UDP)
 
-### 2. Configure o Servidor
+---
 
-Edite o arquivo `config.json` para definir:
+## 🚀 Como Usar
 
+### Opção 1: Rodar no Seu Computador (Recomendado)
+
+#### 1. Instale Node.js
+- Baixe e instale em: https://nodejs.org (versão 18 ou superior)
+
+#### 2. Baixe Este Projeto
+```bash
+# Opção A: Se você tem git instalado
+git clone https://github.com/seu-usuario/minecraft-bot.git
+cd minecraft-bot
+
+# Opção B: Baixe o ZIP do Replit
+# Clique em "Download as ZIP", extraia e abra a pasta no terminal
+```
+
+#### 3. Instale as Dependências
+```bash
+npm install
+```
+
+#### 4. Configure o Bot
+
+**Edite `config.json`:**
 ```json
 {
-  "botName": "boton",
-  "serverName": "Crias7.aternos.me",
-  "serverAddress": "Crias7.aternos.me",
+  "botName": "SeuBot",
+  "serverName": "Nome do Servidor",
+  "serverAddress": "endereco.do.servidor.com",
   "serverPort": 19132,
   "version": "1.21.50",
   "reconnectDelay": 5000,
@@ -38,62 +57,264 @@ Edite o arquivo `config.json` para definir:
 }
 ```
 
-- **botName**: Nome que o bot usará no servidor
-- **serverAddress**: Endereço do servidor Aternos
-- **serverPort**: Porta do servidor (padrão: 19132)
-- **version**: Versão do Minecraft Bedrock
-- **reconnectDelay**: Tempo em ms para reconectar após desconexão
+**Crie arquivo `.env` com suas credenciais Microsoft:**
+```bash
+MICROSOFT_EMAIL=seu-email@gmail.com
+MICROSOFT_PASSWORD=sua-senha
+```
 
-### 3. Execute o Bot
+#### 5. Execute o Bot
+```bash
+npm start
+```
 
-O bot já está configurado para iniciar automaticamente. Você verá:
+#### 6. Acesse o Painel
+Abra no navegador: http://localhost:5000
 
-- Interface web na aba de visualização mostrando o status
-- Logs no console mostrando a atividade do bot
+---
 
-## 📊 Monitoramento
+### Opção 2: Rodar em VPS/Servidor Linux (24/7)
 
-- **Interface Web**: Mostra status ONLINE/OFFLINE e informações do servidor
-- **Endpoint /ping**: `http://seu-repl.replit.dev/ping` retorna JSON com status
-- **Logs**: Console mostra todas as ações do bot
+#### 1. Conecte ao seu VPS via SSH
+```bash
+ssh usuario@ip-do-servidor
+```
 
-## 🔄 Como Funciona
+#### 2. Instale Node.js
+```bash
+# Ubuntu/Debian
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+sudo apt-get install -y nodejs
 
-1. Bot autentica com sua conta Microsoft
-2. Conecta ao servidor Bedrock especificado
-3. Permanece conectado e parado no servidor
-4. Se desconectar, tenta reconectar automaticamente
-5. Servidor HTTP mantém o Repl ativo 24/7
+# CentOS/RHEL
+curl -fsSL https://rpm.nodesource.com/setup_20.x | sudo bash -
+sudo yum install nodejs -y
+```
 
-## ⚠️ Importante
+#### 3. Clone e Configure
+```bash
+git clone https://github.com/seu-usuario/minecraft-bot.git
+cd minecraft-bot
+npm install
+```
 
-- O bot precisa de uma conta Microsoft válida
-- O servidor deve aceitar conexões Bedrock Edition
-- Para manter 24/7, considere usar Replit Always On ou um serviço de uptime externo
+#### 4. Configure Variáveis de Ambiente
+```bash
+nano .env
+```
+Adicione:
+```
+MICROSOFT_EMAIL=seu-email@gmail.com
+MICROSOFT_PASSWORD=sua-senha
+```
 
-## 📝 Logs
+#### 5. Instale PM2 (Para Manter Bot Rodando 24/7)
+```bash
+sudo npm install -g pm2
+```
 
-O bot mostra:
-- ✓ Conexões bem-sucedidas
-- ✗ Erros e desconexões
-- 🔄 Tentativas de reconexão
-- 💬 Mensagens do chat (se habilitado)
+#### 6. Inicie o Bot com PM2
+```bash
+pm2 start npm --name "minecraft-bot" -- start
+pm2 save
+pm2 startup
+```
+
+Agora o bot rodará automaticamente mesmo após reiniciar o servidor!
+
+#### 7. Comandos Úteis PM2
+```bash
+pm2 status              # Ver status do bot
+pm2 logs minecraft-bot  # Ver logs em tempo real
+pm2 restart minecraft-bot  # Reiniciar bot
+pm2 stop minecraft-bot     # Parar bot
+```
+
+---
+
+## 📋 Funcionalidades
+
+- ✅ Autenticação Microsoft automática
+- ✅ Conexão ao Minecraft Bedrock 1.21+
+- ✅ Reconexão automática se cair
+- ✅ Interface web para monitoramento
+- ✅ Sistema de keep-alive
+- ✅ Logs detalhados
+- ✅ Configuração via JSON
+
+---
+
+## 🌐 Painel de Monitoramento
+
+Quando o bot estiver rodando, acesse:
+
+- **Local:** http://localhost:5000
+- **VPS:** http://ip-do-servidor:5000
+
+O painel mostra:
+- Status ONLINE/OFFLINE
+- Nome do bot
+- Servidor conectado
+- Atualização automática a cada 5 segundos
+
+### Endpoint API
+```bash
+curl http://localhost:5000/ping
+```
+Retorna JSON:
+```json
+{
+  "status": "ok",
+  "connected": true,
+  "timestamp": "2025-11-09T12:00:00.000Z"
+}
+```
+
+---
+
+## 🔧 Configuração Detalhada
+
+### config.json
+```json
+{
+  "botName": "NomeDoBot",           // Nome que aparece no servidor
+  "serverName": "MeuServidor",       // Nome amigável (apenas exibição)
+  "serverAddress": "play.exemplo.com", // IP ou domínio do servidor
+  "serverPort": 19132,               // Porta (padrão Bedrock: 19132)
+  "version": "1.21.50",              // Versão Minecraft Bedrock
+  "reconnectDelay": 5000,            // Delay reconexão (ms)
+  "keepAlivePort": 5000              // Porta do painel web
+}
+```
+
+### Versões Suportadas
+O bot suporta Minecraft Bedrock **1.20.x a 1.21.x**. Para versões mais novas, atualize:
+```bash
+npm update bedrock-protocol
+```
+
+---
 
 ## 🛠️ Solução de Problemas
 
-**Bot não conecta:**
-- Verifique se as credenciais Microsoft estão corretas nos Secrets
-- Confirme se o servidor está online
-- Verifique se o endereço e porta estão corretos
+### "Ping timed out"
+**Causas:**
+- Servidor offline
+- Endereço/porta incorretos
+- Firewall bloqueando UDP
+- Rodando no Replit (não suportado)
 
-**Desconexões frequentes:**
-- Pode ser instabilidade do servidor Aternos
+**Soluções:**
+- Verifique se servidor está online
+- Confirme endereço e porta no config.json
+- Se em VPS, libere porta UDP 19132 no firewall
+
+### "Authentication failed"
+**Causas:**
+- Email ou senha incorretos
+- Conta Microsoft com 2FA (autenticação de dois fatores)
+
+**Soluções:**
+- Verifique credenciais no .env
+- Se tiver 2FA, use senha de aplicativo ou desabilite temporariamente
+
+### "Cannot find module"
+```bash
+npm install
+```
+
+### Bot desconecta frequentemente
+- Verifique estabilidade da internet
+- Servidor Aternos dorme se ficar inativo (normal)
 - Bot reconectará automaticamente
 
-**Erro de autenticação:**
-- Verifique email e senha
-- Certifique-se que a conta não tem autenticação de dois fatores bloqueando
+---
+
+## 📊 Logs
+
+O bot mostra logs coloridos no console:
+
+```
+[2025-11-09T12:00:00.000Z] Servidor HTTP rodando na porta 5000
+[2025-11-09T12:00:00.001Z] Sistema de keep-alive ativo
+[2025-11-09T12:00:00.002Z] Iniciando conexão ao servidor...
+[2025-11-09T12:00:01.000Z] Autenticando com Microsoft...
+[2025-11-09T12:00:05.000Z] ✓ Bot conectado com sucesso!
+[2025-11-09T12:00:05.001Z] Mantendo conexão ativa...
+```
+
+---
+
+## 🆓 VPS Grátis Recomendados (com UDP)
+
+### Oracle Cloud (Melhor Opção Grátis)
+- **2 VMs gratuitas PERMANENTES**
+- 1 GB RAM, 1 CPU por VM
+- Suporta UDP
+- https://www.oracle.com/cloud/free/
+
+### Google Cloud Platform
+- **$300 créditos grátis (90 dias)**
+- Depois: e2-micro grátis por 1 ano
+- https://cloud.google.com/free
+
+### AWS EC2
+- **t2.micro grátis por 12 meses**
+- 750 horas/mês
+- https://aws.amazon.com/free/
+
+---
+
+## 📝 Arquitetura do Projeto
+
+```
+minecraft-bot/
+├── index.js          # Código principal do bot
+├── config.json       # Configurações do servidor
+├── .env              # Credenciais (NÃO COMMITAR!)
+├── .env.example      # Exemplo de credenciais
+├── package.json      # Dependências Node.js
+├── README.md         # Esta documentação
+└── .gitignore        # Arquivos ignorados pelo git
+```
+
+---
+
+## 🔒 Segurança
+
+- **NUNCA** compartilhe seu arquivo `.env`
+- **NUNCA** commite credenciais no git
+- O `.gitignore` já protege o `.env`
+- Use senhas fortes na conta Microsoft
+- Se publicar código, use `.env.example` vazio
+
+---
 
 ## 📄 Licença
 
-Este projeto é de código aberto para uso pessoal.
+Código aberto para uso pessoal. Baseado em [bedrock-protocol](https://github.com/PrismarineJS/bedrock-protocol).
+
+---
+
+## 💡 Dicas
+
+1. **Manter 24/7 no PC:** Configure o PC para não hibernar
+2. **VPS é melhor:** Servidor dedicado garante uptime
+3. **Aternos:** Servidores dormem após inatividade, bot acorda automaticamente
+4. **Múltiplos bots:** Copie a pasta e altere `keepAlivePort` em cada
+
+---
+
+## 🆘 Suporte
+
+**Problemas comuns já documentados acima!**
+
+Se ainda tiver dúvidas:
+1. Leia a seção "Solução de Problemas"
+2. Verifique os logs do bot
+3. Confirme que não está usando Replit
+4. Teste conexão manual ao servidor primeiro
+
+---
+
+**Desenvolvido para manter servidores Aternos online 24/7 ⛏️**
