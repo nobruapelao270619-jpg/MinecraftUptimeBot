@@ -5,5 +5,5 @@
   "serverPort": 19132,
   "version": "1.21.50",
   "reconnectDelay": 5000,
-  "keepAlivePort": 3000
+  "keepAlivePort": 5000
 }
